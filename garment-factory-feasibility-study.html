@@ -872,6 +872,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   text-indent: 0 !important;
 }
 
+.expert-nav{position:relative;font:500 .92rem var(--f-body);color:var(--ink)}
+.expert-nav summary{display:flex;align-items:center;gap:.5rem;cursor:pointer;list-style:none;padding:.3rem 0}
+.expert-nav summary::-webkit-details-marker{display:none}
+.expert-nav summary:after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.expert-nav[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.expert-nav[open] summary,.expert-nav summary:hover,.expert-nav:has([aria-current]) summary{color:var(--signal-dark)}
+.expert-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:22rem;padding:.45rem;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--signal);box-shadow:0 12px 30px #1c2b3a22;max-height:calc(100dvh - 90px);overflow:auto}
+.nav-links .expert-panel a{display:block;padding:.75rem .9rem;white-space:normal;line-height:1.4}
+.expert-panel a:first-child{border-bottom:1px solid var(--line);font-weight:700}
+.expert-panel a:hover,.expert-panel a:focus-visible{background:var(--paper-3);color:var(--signal-dark)}
+.expert-panel a:after{display:none}
+@media(max-width:1060px){
+.nav-links:not(.open){visibility:hidden}
+.nav-links>li{flex:none}
+.expert-nav summary{justify-content:space-between;font-size:.95rem;padding:1.1rem 0}
+.expert-panel{position:static;transform:none;width:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid var(--signal);margin-bottom:.8rem;padding:0}
+.nav-links .expert-panel a{font-size:.9rem}
+}
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -880,7 +898,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <nav aria-label="Primary">
 <ul class="nav-links" id="nav-links">
 <li><a href="https://www.vinkeshconsulting.com/#home">Home</a></li>
-<li><a aria-current="page" href="https://www.vinkeshconsulting.com/#expertise">Expertise</a></li>
+<li><details class="expert-nav"><summary>Expertise</summary><div class="expert-panel"><a href="https://www.vinkeshconsulting.com/#expertise">Expertise Overview</a><a href="/garment-factory-setup">Garment Factory Setup &amp; Expansion</a><a href="/garment-factory-gap-analysis">Gap Analysis &amp; Productivity Improvement</a><a href="/garment-factory-feasibility-study" aria-current="page">Feasibility Study &amp; Investment Planning</a><a href="/home-textile-factory-setup">Home Textile Factory Setup &amp; Modernisation</a></div></details></li>
 <li><a href="https://www.vinkeshconsulting.com/#approach">Approach</a></li>
 <li><a href="https://www.vinkeshconsulting.com/#case-studies">Case Studies</a></li>
 <li><a href="https://www.vinkeshconsulting.com/#about">About</a></li>
@@ -985,4 +1003,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  });</script></body></html>
+  });</script><script>
+(function(){
+ const menu=document.querySelector('.expert-nav');
+ const trigger=menu.querySelector('summary');
+ document.addEventListener('click',function(e){
+  if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false;
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&menu.open){menu.open=false;trigger.focus();}
+ });
+ document.addEventListener('focusin',function(e){if(!menu.contains(e.target))menu.open=false;});
+})();
+</script></body></html>
