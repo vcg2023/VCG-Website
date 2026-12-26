@@ -1003,6 +1003,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .vcg-results strong{font-size:7.8vw;margin-bottom:1vw}
 }
 </style>
+<style>
+@media(min-width:761px){
+:root{--vcg-top:clamp(64px,min(5vw,9svh),84px);--vcg-strip:clamp(90px,min(10vw,15svh),166px)}
+.site-header .container{height:var(--vcg-top)}
+.nav-links.open{top:var(--vcg-top)}
+.vcg-intro{display:grid;align-items:center;min-height:min(60vw,calc(100svh - var(--vcg-top) - var(--vcg-strip) - 2px))}
+.vcg-copy{width:100%;padding-block:min(2vw,2svh) min(6vw,7svh)}
+.vcg-copy h1{font-size:clamp(40px,min(5.15vw,8.2svh),99px)}
+.vcg-copy .vcg-label{margin:min(1.6vw,2.1svh) 0 min(1.1vw,1.5svh);font-size:clamp(15px,min(1.58vw,2.65svh),30px)}
+.vcg-fields{font-size:clamp(13px,min(1.29vw,2.3svh),25px)}
+.vcg-copy .vcg-lead{font-size:clamp(15px,min(1.36vw,2.3svh),26px);margin-top:min(1.5vw,2svh);max-width:min(42vw,748px)}
+.vcg-actions{margin-top:min(2.65vw,3.6svh)}
+.vcg-actions a{min-height:clamp(44px,min(3.65vw,6.4svh),70px)}
+.vcg-results{min-height:var(--vcg-strip);align-items:center;padding-block:8px}
+.vcg-results strong{font-size:clamp(34px,min(4.1vw,6.6svh),76px)}
+.vcg-results div{font-size:clamp(14px,min(1.42vw,2.4svh),26px)}
+}
+@media(max-width:760px) and (max-height:740px){
+.vcg-copy{padding-block:4vw min(43vw,23svh)}
+.vcg-intro img{height:min(50vw,27svh)}
+.vcg-copy .vcg-label{margin:3vw 0 2vw}
+.vcg-results{padding-block:3vw}
+}
+@media(max-width:760px) and (max-height:660px){
+.vcg-copy{padding-bottom:18svh}
+.vcg-intro img{height:21svh}
+.vcg-copy h1{font-size:min(10vw,5.8svh)}
+.vcg-actions{margin-top:3vw}
+.vcg-copy .vcg-lead{font-size:14px;line-height:1.35;margin-top:2vw}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
